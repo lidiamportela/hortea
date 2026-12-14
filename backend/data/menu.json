@@ -1,8 +1,8 @@
 [
-  { "id": 1, "categoria": "entrada", "nome": "Sopa de abóbora e gengibre" },
-  { "id": 2, "categoria": "principal", "nome": "Hambúrguer de grão com batata doce" },
-  { "id": 3, "categoria": "sobremesa", "nome": "Mousse de chocolate vegan" },
-  { "id": 4, "categoria": "entrada", "nome": "Húmus com crudités" },
-  { "id": 5, "categoria": "principal", "nome": "Curry de legumes com arroz basmati" },
-  { "id": 6, "categoria": "sobremesa", "nome": "Salada de fruta da época" }
+  { "id": 1, "category": "starter", "name": "Pumpkin and ginger soup" },
+  { "id": 2, "category": "main", "name": "Chickpea burger with sweet potato" },
+  { "id": 3, "category": "dessert", "name": "Vegan chocolate mousse" },
+  { "id": 4, "category": "starter", "name": "Hummus with crudités" },
+  { "id": 5, "category": "main", "name": "Vegetable curry with basmati rice" },
+  { "id": 6, "category": "dessert", "name": "Seasonal fruit salad" }
 ]

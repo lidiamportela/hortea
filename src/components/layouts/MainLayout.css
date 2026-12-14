@@ -1,0 +1,57 @@
+.navbar-layout {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 15px 25px;
+  background: #042e1c;
+}
+
+.navbar-layout .brand {
+  color: white;
+  font-weight: bold;
+}
+
+.navbar-layout > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+}
+
+.navbar-layout a {
+  color: #9bafaf;
+  text-decoration: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.navbar-layout a:hover {
+  color: white;
+}
+
+.navbar-layout a.active {
+  background: #f2c14e;
+  color: #021a10;
+}
+
+.main-layout {
+  flex: 1;
+  padding: 30px 20px;
+}
+
+.footer-layout {
+  padding: 20px;
+  background: #021a10;
+  color: #9bafaf;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .navbar-layout {
+    justify-content: center;
+    text-align: center;
+  }
+}
