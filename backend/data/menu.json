@@ -1,0 +1,8 @@
+[
+  { "id": 1, "categoria": "entrada", "nome": "Sopa de abóbora e gengibre" },
+  { "id": 2, "categoria": "principal", "nome": "Hambúrguer de grão com batata doce" },
+  { "id": 3, "categoria": "sobremesa", "nome": "Mousse de chocolate vegan" },
+  { "id": 4, "categoria": "entrada", "nome": "Húmus com crudités" },
+  { "id": 5, "categoria": "principal", "nome": "Curry de legumes com arroz basmati" },
+  { "id": 6, "categoria": "sobremesa", "nome": "Salada de fruta da época" }
+]
