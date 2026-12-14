@@ -22,5 +22,11 @@
     "email": "joao@mail.com",
     "password": "joao@mail.com",
     "role": "customer"
+  },
+  {
+    "name": "Blabla",
+    "email": "Blabla@mail.com",
+    "password": "Blabla@mail.com",
+    "role": "customer"
   }
 ]

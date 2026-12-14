@@ -4,6 +4,8 @@ import MainLayout from "./components/layouts/MainLayout";
 import Homepage from "./pages/Homepage";
 import ErrorPage from "./pages/ErrorPage";
 import Signup from "./pages/auth/Signup";
+import Login from "./pages/auth/Login";
+import { AuthProvider } from "./contexts/AuthContext";
 
 const routes = createBrowserRouter([
   {
@@ -12,13 +14,18 @@ const routes = createBrowserRouter([
     children: [
       { path: "/", element: <Homepage /> },
       { path: "/signup", element: <Signup /> },
+      { path: "/login", element: <Login /> },
       { path: "*", element: <ErrorPage /> }, // endereços que não existem
     ],
   },
 ]);
 
 function App() {
-  return <RouterProvider router={routes} />;
+  return (
+    <AuthProvider>
+      <RouterProvider router={routes} />
+    </AuthProvider>
+  );
 }
 
 export default App;

@@ -55,6 +55,20 @@ app.post("/signup", async (req, res) => {
   res.status(200).json({ message: "User Inserted!" });
 });
 
+// POST: login
+app.post("/login", async (req, res) => {
+  const users = await readData("users.json");
+  const { email, password } = req.body;
+
+  const found = users.find((user) => user.email === email && user.password === password);
+
+  if (!found) {
+    return res.status(422).json({ message: "Invalid credentials." });
+  }
+
+  // nunca devolvemos a pass.
+  res.status(200).json({ name: found.name, email: found.email, role: found.role });
+});
 
 // 404
 app.use((req, res) => {

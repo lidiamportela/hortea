@@ -37,6 +37,21 @@
   color: #021a10;
 }
 
+.navbar-layout button {
+  background: transparent;
+  color: #9bafa0;
+  border: 1px solid #9bafa0;
+  border-radius: 6px;
+  padding: 5px 12px;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.navbar-layout button:hover {
+  color: white;
+  border-color: white;
+}
+
 .main-layout {
   flex: 1;
   padding: 30px 20px;
