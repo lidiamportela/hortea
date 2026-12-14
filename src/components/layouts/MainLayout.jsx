@@ -3,6 +3,7 @@ import "./MainLayout.css";
 
 const links = [
   { to: "/", label: "Home" },
+  { to: "/signup", label: "Sign up" }
 ];
 
 export default function MainLayout() {

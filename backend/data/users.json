@@ -1,0 +1,26 @@
+[
+  {
+    "name": "Manager Laura",
+    "email": "manager@mail.com",
+    "password": "manager@mail.com",
+    "role": "manager"
+  },
+  {
+    "name": "Chef Marta",
+    "email": "kitchen@mail.com",
+    "password": "kitchen@mail.com",
+    "role": "kitchen"
+  },
+  {
+    "name": "lidia",
+    "email": "lidia@mail.com",
+    "password": "lidia@mail.com",
+    "role": "customer"
+  },
+  {
+    "name": "joão",
+    "email": "joao@mail.com",
+    "password": "joao@mail.com",
+    "role": "customer"
+  }
+]

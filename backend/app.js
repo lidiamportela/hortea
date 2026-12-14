@@ -1,7 +1,10 @@
 import fs from "node:fs/promises";
 import express from "express";
+import bodyParser from "body-parser";
 
 const app = express();
+
+app.use(bodyParser.json());
 
 app.use((req, res, next) => {
   res.setHeader("Access-Control-Allow-Origin", "*");
@@ -19,11 +22,39 @@ async function readData(file) {
   return JSON.parse(fileContent);
 }
 
+// save data in a json file
+async function saveData(file, data) {
+  await fs.writeFile(`./data/${file}`, JSON.stringify(data, null, 2));
+}
+
+//--------- Menu ---------//
 // GET: devolve o menu
 app.get("/menu", async (req, res) => {
   const menu = await readData("menu.json");
   res.status(200).json({ menu });
 });
+
+//--------- Users ---------//
+// POST: sign up
+app.post("/signup", async (req, res) => {
+  const users = await readData("users.json");
+  const { name, email, password } = req.body;
+
+  if (!name || !email || !password) {
+    return res.status(422).json({ message: "Invalid data." });
+  }
+
+  if (users.some((user) => user.email === email)) {
+    return res.status(422).json({ message: "This email is already registered." });
+  }
+
+  // qq pessoa q se registe é 1 cliente(o gestor e a cozinha já existem em users.json)
+  users.push({ name, email, password, role: "customer" });
+
+  await saveData("users.json", users);
+  res.status(200).json({ message: "User Inserted!" });
+});
+
 
 // 404
 app.use((req, res) => {
