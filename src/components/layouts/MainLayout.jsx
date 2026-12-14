@@ -2,30 +2,57 @@ import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import "./MainLayout.css";
 
-const links = [{ to: "/", label: "Home" }];
-// { to: "/signup", label: "Sign up" }
+const links = [
+  { to: "/", label: "Home" },
+  //{ to: "/signup", label: "Sign up" }
+  { to: "/menu", label: "Menu", role: "customer" },
+  { to: "/manager", label: "Manager", role: "manager" },
+  { to: "/kitchen", label: "Kitchen", role: "kitchen" },
+];
 
 export default function MainLayout() {
-  const { user, logout } = useAuth();
+  const { user, isAuthenticated, logout } = useAuth();
   const navigate = useNavigate();
+
+  const visibleLinks = links.filter((link) => !link.role || link.role === user?.role);
 
   function handleLogout() {
     logout();
-    navigate("/");
+    navigate("/login");
   }
 
   return (
     <>
       <nav className="navbar-layout">
         <span className="brand">🌱 Hortea</span>
+
         <div>
-          {links.map((link) => (
-            <NavLink key={link.to} to={link.to} end>{link.label}</NavLink>
+          {visibleLinks.map((link) => (
+            <NavLink key={link.to} to={link.to} end>
+              {link.label}
+            </NavLink>
           ))}
 
-          {!user && <NavLink to="/signup" end>Sign up</NavLink>}
-          {!user && <NavLink to="/login" end>Log in</NavLink>}
-          {user && <button onClick={handleLogout}>Log out</button>}
+          {!isAuthenticated ? (
+            <>
+              <NavLink to="/login" end>
+                Log in
+              </NavLink>
+              <NavLink to="/signup" end>
+                Sign up
+              </NavLink>
+            </>
+          ) : (
+            <>
+              {/* bloqueio por login de user */}
+              <span className="user-name">
+                {user.name} ({user.role})
+              </span>
+              <button type="button" onClick={handleLogout}>
+                Log out
+              </button>
+            </>
+          )}
         </div>
       </nav>
 

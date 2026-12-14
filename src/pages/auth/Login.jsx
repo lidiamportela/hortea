@@ -2,6 +2,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuth } from "../../contexts/AuthContext";
 import "../../components/auth/Auth.css";
 
+
 export default function Login() {
   const navigate = useNavigate();
   const { login } = useAuth();
@@ -12,10 +13,16 @@ export default function Login() {
     const formData = new FormData(event.target);
     const { email, password } = Object.fromEntries(formData.entries());
 
-    const success = await login({ email, password });
+    const loggedUser = await login({ email, password });
 
-    if (success) {
-      navigate("/");
+ if (loggedUser) {
+      if (loggedUser.role === "manager") {
+        navigate("/manager");
+      } else if (loggedUser.role === "kitchen") {
+        navigate("/kitchen");
+      } else {
+        navigate("/menu");
+      }
     } else {
       alert("Invalid email or password!");
     }

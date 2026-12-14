@@ -52,6 +52,12 @@
   border-color: white;
 }
 
+.navbar-layout .user-name {
+  color: #f2c14e;
+  padding: 6px 12px;
+  font-size: 14px;
+}
+
 .main-layout {
   flex: 1;
   padding: 30px 20px;
