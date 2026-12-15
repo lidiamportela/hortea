@@ -1,9 +1,9 @@
 import "./Homepage.css";
 
 const steps = [
-  { id: 1, icon: "🥗", text: "Choose your menu" },
-  { id: 2, icon: "👩‍🍳", text: "The kitchen prepares your order" },
-  { id: 3, icon: "🍽️", text: "Your dish arrives at the table" },
+  { id: 1, icon: "🥗", text: "1. Choose your menu" },
+  { id: 2, icon: "👩‍🍳", text: "2. The kitchen prepares your order" },
+  { id: 3, icon: "🍽️", text: "3. Your dish arrives at the table" },
 ];
 
 export default function Homepage() {

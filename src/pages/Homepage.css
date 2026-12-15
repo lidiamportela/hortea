@@ -12,6 +12,10 @@
 }
 
 .step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
   width: 200px;
   background: #042e1c;
   color: white;
@@ -20,5 +24,5 @@
 }
 
 .step span {
-  font-size: 40px;
+  font-size: 35px;
 }
