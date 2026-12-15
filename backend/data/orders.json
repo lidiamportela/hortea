@@ -33,7 +33,7 @@
         "quantity": 1
       }
     ],
-    "status": "delivered"
+    "status": "pending"
   },
   {
     "id": 2,
@@ -61,7 +61,7 @@
         "quantity": 1
       }
     ],
-    "status": "pending"
+    "status": "delivered"
   },
   {
     "id": 3,
@@ -81,6 +81,6 @@
         "quantity": 2
       }
     ],
-    "status": "pending"
+    "status": "cooking"
   }
 ]
