@@ -70,6 +70,24 @@ app.post("/login", async (req, res) => {
   res.status(200).json({ name: found.name, email: found.email, role: found.role });
 });
 
+// POST: o gestor insere 1 prato (categoria, nome e preço)
+app.post("/menu", async (req, res) => {
+  const menu = await readData("menu.json");
+  const { category, name, price } = req.body;
+
+  const categories = ["starter", "main", "dessert"];
+
+  if (!categories.includes(category) || !name || !(Number(price) > 0)) {
+    return res.status(422).json({ message: "Invalid dish data." });
+  }
+
+  menu.push({ id: menu.length + 1, category, name, price: Number(price) });
+
+  await saveData("menu.json", menu);
+  res.status(200).json({ message: "Dish Inserted!" });
+});
+
+
 // 404
 app.use((req, res) => {
   res.status(404).json({ message: "404 - Not Found" });

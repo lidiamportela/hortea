@@ -1,8 +1,110 @@
 [
-  { "id": 1, "category": "starter", "name": "Pumpkin and ginger soup" },
-  { "id": 2, "category": "main", "name": "Chickpea burger with sweet potato" },
-  { "id": 3, "category": "dessert", "name": "Vegan chocolate mousse" },
-  { "id": 4, "category": "starter", "name": "Hummus with crudités" },
-  { "id": 5, "category": "main", "name": "Vegetable curry with basmati rice" },
-  { "id": 6, "category": "dessert", "name": "Seasonal fruit salad" }
+  {
+    "id": 1,
+    "category": "starter",
+    "name": "Pumpkin and ginger soup",
+    "price": 5.5
+  },
+  {
+    "id": 2,
+    "category": "main",
+    "name": "Chickpea burger with sweet potato",
+    "price": 12.5
+  },
+  {
+    "id": 3,
+    "category": "dessert",
+    "name": "Vegan chocolate mousse",
+    "price": 4.5
+  },
+  {
+    "id": 4,
+    "category": "starter",
+    "name": "Hummus with crudités",
+    "price": 6
+  },
+  {
+    "id": 5,
+    "category": "main",
+    "name": "Vegetable curry with basmati rice",
+    "price": 11.5
+  },
+  {
+    "id": 6,
+    "category": "dessert",
+    "name": "Seasonal fruit salad",
+    "price": 4
+  },
+  {
+    "id": 7,
+    "category": "starter",
+    "name": "Roasted tomato and basil soup",
+    "price": 5
+  },
+  {
+    "id": 8,
+    "category": "starter",
+    "name": "Stuffed avocado with quinoa",
+    "price": 6.5
+  },
+  {
+    "id": 9,
+    "category": "starter",
+    "name": "Crispy falafel with tahini dip",
+    "price": 6
+  },
+  {
+    "id": 10,
+    "category": "main",
+    "name": "Mushroom and lentil bolognese",
+    "price": 12
+  },
+  {
+    "id": 11,
+    "category": "main",
+    "name": "Cauliflower steak with chimichurri",
+    "price": 13
+  },
+  {
+    "id": 12,
+    "category": "main",
+    "name": "Thai green curry with jasmine rice",
+    "price": 12.5
+  },
+  {
+    "id": 13,
+    "category": "dessert",
+    "name": "Coconut panna cotta with berries",
+    "price": 5
+  },
+  {
+    "id": 14,
+    "category": "dessert",
+    "name": "Baked apple with cinnamon and oats",
+    "price": 4.5
+  },
+  {
+    "id": 15,
+    "category": "dessert",
+    "name": "Raw cashew and lemon cheesecake",
+    "price": 5.5
+  },
+  {
+    "id": 16,
+    "category": "starter",
+    "name": "Beetroot carpaccio with walnuts",
+    "price": 5.5
+  },
+  {
+    "id": 17,
+    "category": "main",
+    "name": "Spinach and tofu lasagna",
+    "price": 13.55
+  },
+  {
+    "id": 18,
+    "category": "dessert",
+    "name": "Dark chocolate and avocado mousse",
+    "price": 5.6
+  }
 ]
