@@ -12,11 +12,11 @@ export default function MenuPage() {
   const { user } = useAuth();
 
   const [menu, setMenu] = useState([]);
-  const [selected, setSelected] = useState([]); // ids dos pratos escolhidos
+  const [selected, setSelected] = useState([]); // ids dos pratos escolhidos (um id repetido = 2 pratos iguais)
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  // get: carrega o menu uma só vez
+  // get: carrega o menu 1 só vez
   useEffect(() => {
     fetch("http://localhost:3000/menu")
       .then((response) => response.json())
@@ -26,30 +26,39 @@ export default function MenuPage() {
       .catch((err) => console.error(err.message));
   }, []);
 
-  // pratos q o cliente escolheu 
-  const chosenDishes = menu.filter((dish) => selected.includes(dish.id));
+  // pratos q o cliente escolheu, c/ a qntidade de cada 1
+  const chosenDishes = menu
+    .filter((dish) => selected.includes(dish.id))
+    .map((dish) => ({
+      ...dish,
+      quantity: selected.filter((id) => id === dish.id).length,
+    }));
 
   // total dos pratos escolhidos
   let total = 0;
   chosenDishes.forEach((dish) => {
-    total = total + (dish.price ?? 0);
+    total = total + (dish.price ?? 0) * dish.quantity;
   });
 
-  // escolher/tirar 1 prato
-  function handleToggle(id) {
-    // se o prato já estava escolhido, tiramos da lista
-    if (selected.includes(id)) {
-      const updatedSelected = selected.filter((dishId) => dishId !== id);
-      setSelected(updatedSelected);
-      return;
-    }
-
-    // senão, juntamo-lo à lista
+  // +: juntar mais 1 prato
+  function addDish(id) {
     const updatedSelected = [...selected, id];
     setSelected(updatedSelected);
   }
 
-  // POST: criar o pedido
+  // -: tirar 1 prato (só 1 vez, mesmo q haja repetidos)
+  function removeDish(id) {
+
+    // se o prato não estava escolhido, não faz nada
+    if (!selected.includes(id)) {
+      return;
+    }
+    const index = selected.indexOf(id);
+    const updatedSelected = selected.filter((dishId, i) => i !== index);
+    setSelected(updatedSelected);
+  }
+
+  // post: criar o pedido
   async function handleOrder() {
     setSuccess("");
 
@@ -59,8 +68,11 @@ export default function MenuPage() {
     }
     setError("");
 
-    // só enviamos os nomes dos pratos escolhidos
-    const items = chosenDishes.map((dish) => dish.name);
+    // enviamos o nome e a qntdade de cada prato escolhido
+    const items = chosenDishes.map((dish) => ({
+      name: dish.name,
+      quantity: dish.quantity,
+    }));
 
     try {
       const response = await fetch("http://localhost:3000/orders", {
@@ -99,11 +111,12 @@ export default function MenuPage() {
             title={category.title}
             dishes={menu.filter((dish) => dish.category === category.key)}
             selected={selected}
-            onToggle={handleToggle}
+            onAdd={addDish}
+            onRemove={removeDish}
           />
         ))}
 
-      <p>
+      <p className="order-summary">
         Selected: {selected.length} · Total: {total.toFixed(2)} €
       </p>
 

@@ -1,7 +1,7 @@
 import "./DishList.css";
 
-// lista de pratos de 1 categoria - c/ checkbox 
-export default function DishList({ title, dishes, selected, onToggle }) {
+// lista de pratos de 1 categoria - com +/- 
+export default function DishList({ title, dishes, selected, onAdd, onRemove }) {
   return (
     <section className="dish-list">
       <h3>{title}</h3>
@@ -9,19 +9,27 @@ export default function DishList({ title, dishes, selected, onToggle }) {
       {dishes.length === 0 && <p>No dishes in this category.</p>}
 
       <ul>
-        {dishes.map((dish) => (
-          <li key={dish.id}>
-            <label>
-              <input
-                type="checkbox"
-                checked={selected.includes(dish.id)}
-                onChange={() => onToggle(dish.id)}
-              />
+        {dishes.map((dish) => {
+          // qntas vezes este prato foi escolhido
+          const quantity = selected.filter((id) => id === dish.id).length;
+
+          return (
+            <li key={dish.id}>
               <span className="dish-name">{dish.name}</span>
               {dish.price && <span className="dish-price">{dish.price.toFixed(2)} €</span>}
-            </label>
-          </li>
-        ))}
+
+              <div className="dish-quantity">
+                <button type="button" onClick={() => onRemove(dish.id)}>
+                  −
+                </button>
+                <span>{quantity}</span>
+                <button type="button" onClick={() => onAdd(dish.id)}>
+                  +
+                </button>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </section>
   );

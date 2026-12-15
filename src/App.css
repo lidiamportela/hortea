@@ -19,6 +19,11 @@
   cursor: not-allowed;
 }
 
+.order-summary {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem; /* espaço entre o total e o botão */
+}
+
 /* .counter {
   font-size: 16px;
   padding: 5px 10px;
