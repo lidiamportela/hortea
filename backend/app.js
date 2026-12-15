@@ -111,6 +111,33 @@ app.post("/orders", async (req, res) => {
   res.status(200).json({ message: "Order Inserted!" });
 });
 
+// get: devolve os pedidos
+app.get("/orders", async (req, res) => {
+  const orders = await readData("orders.json");
+  res.status(200).json({ orders });
+});
+
+// put: a cozinha atualiza o estado de 1 pedido
+app.put("/orders/:id", async (req, res) => {
+  const orders = await readData("orders.json");
+  const order = orders.find((o) => o.id === Number(req.params.id));
+
+  if (!order) {
+    return res.status(404).json({ message: "Order not found." });
+  }
+
+  const statuses = ["pending", "cooking", "delivered"];
+
+  if (!statuses.includes(req.body.status)) {
+    return res.status(422).json({ message: "Invalid status." });
+  }
+
+  order.status = req.body.status;
+
+  await saveData("orders.json", orders);
+  res.status(200).json({ message: "Order updated!" });
+});
+
 
 // 404
 app.use((req, res) => {

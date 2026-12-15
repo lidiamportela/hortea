@@ -4,37 +4,6 @@
     "customerName": "lidia",
     "customerEmail": "lidia@mail.com",
     "items": [
-      "Vegan chocolate mousse"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": 2,
-    "customerName": "lidia",
-    "customerEmail": "lidia@mail.com",
-    "items": [
-      "Chickpea burger with sweet potato",
-      "Crispy falafel with tahini dip",
-      "Baked apple with cinnamon and oats"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": 3,
-    "customerName": "lidia",
-    "customerEmail": "lidia@mail.com",
-    "items": [
-      "Hummus with crudités",
-      "Mushroom and lentil bolognese",
-      "Coconut panna cotta with berries"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": 4,
-    "customerName": "lidia",
-    "customerEmail": "lidia@mail.com",
-    "items": [
       {
         "name": "Pumpkin and ginger soup",
         "quantity": 1
@@ -61,6 +30,34 @@
       },
       {
         "name": "Raw cashew and lemon cheesecake",
+        "quantity": 1
+      }
+    ],
+    "status": "delivered"
+  },
+  {
+    "id": 2,
+    "customerName": "joão",
+    "customerEmail": "joao@mail.com",
+    "items": [
+      {
+        "name": "Pumpkin and ginger soup",
+        "quantity": 1
+      },
+      {
+        "name": "Chickpea burger with sweet potato",
+        "quantity": 1
+      },
+      {
+        "name": "Seasonal fruit salad",
+        "quantity": 1
+      },
+      {
+        "name": "Thai green curry with jasmine rice",
+        "quantity": 1
+      },
+      {
+        "name": "Dark chocolate and avocado mousse",
         "quantity": 1
       }
     ],

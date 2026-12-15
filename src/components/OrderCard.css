@@ -1,0 +1,53 @@
+.order-card {
+  list-style: none;
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto 1rem;
+  padding: 1.2rem 1.5rem;
+  background: linear-gradient(180deg, #0b4a2e, #144d33);
+  border-radius: 8px;
+  box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.35);
+  color: white;
+  text-align: left;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+}
+
+.order-status {
+  font-size: 0.8rem;
+  font-weight: bold;
+  padding: 0.2rem 0.7rem;
+  border-radius: 10px;
+  color: #021a10;
+}
+
+.status-pending {
+  background: #ffb4a2;  
+}
+
+.status-cooking {
+  background: #ffd166;  
+}
+
+.status-delivered {
+  background: #95e1a3;  
+}
+
+.order-items {
+  padding-left: 1.2rem;
+  margin: 0 0 1rem;
+}
+
+.order-items li {
+  list-style: disc;
+}
+
+.order-actions {
+  display: flex;
+  gap: 0.6rem;
+}
