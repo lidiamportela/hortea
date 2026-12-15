@@ -4,14 +4,22 @@ import OrderCard from "../components/OrderCard";
 export default function KitchenPage() {
   const [orders, setOrders] = useState([]);
 
-  // get: carrega os pedidos 1 só vez
+  // get: carrega os pedidos e volta a carregar de 5 em 5 seg's
   useEffect(() => {
-    fetch("http://localhost:3000/orders")
-      .then((response) => response.json())
-      .then((resData) => {
-        setOrders(resData.orders);
-      })
-      .catch((err) => console.error(err.message));
+    function loadOrders() {
+      fetch("http://localhost:3000/orders")
+        .then((response) => response.json())
+        .then((resData) => {
+          setOrders(resData.orders);
+        })
+        .catch((err) => console.error(err.message));
+    }
+
+    loadOrders(); // 1ª vez
+    const intervalId = setInterval(loadOrders, 5000); // depois, de 5 em 5 seg's
+
+    // limpeza: qndo a cozinha sai da pág., o timer pára
+    return () => clearInterval(intervalId);
   }, []);
 
   // put: muda o estado de 1 pedido

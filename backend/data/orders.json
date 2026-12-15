@@ -62,5 +62,25 @@
       }
     ],
     "status": "pending"
+  },
+  {
+    "id": 3,
+    "customerName": "bruno",
+    "customerEmail": "bruno@mail.com",
+    "items": [
+      {
+        "name": "Coconut panna cotta with berries",
+        "quantity": 1
+      },
+      {
+        "name": "Baked apple with cinnamon and oats",
+        "quantity": 1
+      },
+      {
+        "name": "Spinach and tofu lasagna",
+        "quantity": 2
+      }
+    ],
+    "status": "pending"
   }
 ]
