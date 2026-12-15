@@ -1,0 +1,33 @@
+[
+  {
+    "id": 1,
+    "customerName": "lidia",
+    "customerEmail": "lidia@mail.com",
+    "items": [
+      "Vegan chocolate mousse"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": 2,
+    "customerName": "lidia",
+    "customerEmail": "lidia@mail.com",
+    "items": [
+      "Chickpea burger with sweet potato",
+      "Crispy falafel with tahini dip",
+      "Baked apple with cinnamon and oats"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": 3,
+    "customerName": "lidia",
+    "customerEmail": "lidia@mail.com",
+    "items": [
+      "Hummus with crudités",
+      "Mushroom and lentil bolognese",
+      "Coconut panna cotta with berries"
+    ],
+    "status": "pending"
+  }
+]

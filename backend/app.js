@@ -27,15 +27,8 @@ async function saveData(file, data) {
   await fs.writeFile(`./data/${file}`, JSON.stringify(data, null, 2));
 }
 
-//--------- Menu ---------//
-// GET: devolve o menu
-app.get("/menu", async (req, res) => {
-  const menu = await readData("menu.json");
-  res.status(200).json({ menu });
-});
-
 //--------- Users ---------//
-// POST: sign up
+// post: sign up
 app.post("/signup", async (req, res) => {
   const users = await readData("users.json");
   const { name, email, password } = req.body;
@@ -55,7 +48,7 @@ app.post("/signup", async (req, res) => {
   res.status(200).json({ message: "User Inserted!" });
 });
 
-// POST: login
+// post: login
 app.post("/login", async (req, res) => {
   const users = await readData("users.json");
   const { email, password } = req.body;
@@ -70,7 +63,14 @@ app.post("/login", async (req, res) => {
   res.status(200).json({ name: found.name, email: found.email, role: found.role });
 });
 
-// POST: o gestor insere 1 prato (categoria, nome e preço)
+//--------- Menu ---------//
+// get: devolve o menu
+app.get("/menu", async (req, res) => {
+  const menu = await readData("menu.json");
+  res.status(200).json({ menu });
+});
+
+// post: o gestor insere 1 prato (categoria, nome e preço)
 app.post("/menu", async (req, res) => {
   const menu = await readData("menu.json");
   const { category, name, price } = req.body;
@@ -85,6 +85,30 @@ app.post("/menu", async (req, res) => {
 
   await saveData("menu.json", menu);
   res.status(200).json({ message: "Dish Inserted!" });
+});
+
+//--------- Orders ---------//
+// post: o cliente cria um pedido
+app.post("/orders", async (req, res) => {
+  const orders = await readData("orders.json");
+  const { customerName, customerEmail, items } = req.body;
+
+  if (!customerName || !customerEmail || !items || items.length === 0) {
+    return res.status(422).json({ message: "The order has no items." });
+  }
+
+  const newOrder = {
+    id: orders.length + 1,
+    customerName,
+    customerEmail,
+    items,
+    status: "pending",
+  };
+
+  orders.push(newOrder);
+
+  await saveData("orders.json", orders);
+  res.status(200).json({ message: "Order Inserted!" });
 });
 
 
