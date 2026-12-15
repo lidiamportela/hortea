@@ -1,0 +1,46 @@
+.dish-list {
+  width: 90%;
+  max-width: 34rem;
+  margin: 1.5rem auto;
+  padding: 1.2rem 1.5rem;
+  background: linear-gradient(180deg, #0b4a2e, #144d33);
+  border-radius: 8px;
+  box-shadow: 0 0 16px 1px rgba(0, 0, 0, 0.35);
+  text-align: left;
+}
+
+.dish-list h3 {
+  color: #f2c14e;
+  margin-bottom: 0.8rem;
+}
+
+.dish-list ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.dish-list li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dish-list li:last-child {
+  border-bottom: none;
+}
+
+.dish-list label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: white;
+  cursor: pointer;
+}
+
+.dish-list .dish-name {
+  flex: 1;
+}
+
+.dish-list .dish-price {
+  color: #a9c9b8;
+}
