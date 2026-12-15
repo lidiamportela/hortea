@@ -111,9 +111,15 @@ app.post("/orders", async (req, res) => {
   res.status(200).json({ message: "Order Inserted!" });
 });
 
-// get: devolve os pedidos
+// get: devolve os pedidos (todos, ou só os de 1 cliente com ?email=...)
+//(req.query é o nome q o Express dá ao objeto)
 app.get("/orders", async (req, res) => {
-  const orders = await readData("orders.json");
+  let orders = await readData("orders.json");
+
+  if (req.query.email) {
+    orders = orders.filter((order) => order.customerEmail === req.query.email);
+  }
+
   res.status(200).json({ orders });
 });
 

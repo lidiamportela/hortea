@@ -1,0 +1,51 @@
+.order-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+  background: #144d33;
+  border: 1px solid #2b6b4a;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: transparent;
+  color: #d7e8dd;
+  border: none;
+  border-right: 1px solid #2b6b4a;
+  cursor: pointer;
+}
+
+.filter-btn:last-child {
+  border-right: none;
+}
+
+.filter-btn:hover {
+  background: #1b5e40;
+  color: white;
+}
+
+.filter-btn.active {
+  background: #8fd694;
+  color: #021a10;
+  font-weight: bold;
+}
+
+.filter-count {
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+
+.filter-btn.active .filter-count {
+  background: rgba(2, 26, 16, 0.18);
+  color: #021a10;
+}

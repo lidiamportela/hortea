@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { useAuth } from "../contexts/AuthContext";
 import DishList from "../components/DishList";
+import OrderCard from "../components/OrderCard";
+import OrderFilter from "../components/OrderFilter";
 
 const categories = [
   { key: "starter", title: "Starters" },
@@ -16,6 +18,11 @@ export default function MenuPage() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
+  const [myOrders, setMyOrders] = useState([]);
+  const [reload, setReload] = useState(0);
+
+  const [statusFilter, setStatusFilter] = useState("all");
+
   // get: carrega o menu 1 só vez
   useEffect(() => {
     fetch("http://localhost:3000/menu")
@@ -25,6 +32,24 @@ export default function MenuPage() {
       })
       .catch((err) => console.error(err.message));
   }, []);
+
+  // get: carrega os meus pedidos (de 5 em 5 seg's', e sp q 'reload' muda)
+  useEffect(() => {
+    function loadMyOrders() {
+      fetch(`http://localhost:3000/orders?email=${encodeURIComponent(user.email)}`)
+        .then((response) => response.json())
+        .then((resData) => {
+          setMyOrders(resData.orders);
+        })
+        .catch((err) => console.error(err.message));
+    }
+
+    loadMyOrders();
+    const intervalId = setInterval(loadMyOrders, 5000);
+
+    return () => clearInterval(intervalId);
+  }, [user.email, reload]);
+
 
   // pratos q o cliente escolheu, c/ a qntidade de cada 1
   const chosenDishes = menu
@@ -61,6 +86,7 @@ export default function MenuPage() {
   // post: criar o pedido
   async function handleOrder() {
     setSuccess("");
+    setReload((prev) => prev + 1);
 
     if (selected.length === 0) {
       setError("Choose at least one dish.");
@@ -92,14 +118,37 @@ export default function MenuPage() {
 
       setSelected([]);
       setSuccess("Order sent to the kitchen! 👩‍🍳");
+      setReload((prev) => prev + 1); // volta a carregar os meus pedidos
     } catch (err) {
       console.error(err.message);
       setError(err.message);
     }
   }
 
+  // pedidos a mostrar, conforme o filtro escolhido
+  const visibleOrders =
+    statusFilter === "all"
+      ? myOrders
+      : myOrders.filter((order) => order.status === statusFilter);
+
   return (
     <div>
+      {myOrders.length > 0 && (
+        <section className="my-orders">
+          <h2>My orders</h2>
+
+          <OrderFilter orders={myOrders} selected={statusFilter} onSelect={setStatusFilter} />
+
+          {visibleOrders.length === 0 && <p>No orders with this status.</p>}
+
+          <ul className="order-list">
+            {[...visibleOrders].reverse().map((order) => (
+              <OrderCard key={order.id} order={order} />
+            ))}
+          </ul>
+        </section>
+      )}
+
       <h2>Menu</h2>
 
       {menu.length === 0 && <p>No dishes on the menu yet.</p>}
