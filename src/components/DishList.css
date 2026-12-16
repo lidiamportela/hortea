@@ -63,3 +63,22 @@
   min-width: 1rem;
   text-align: center;
 }
+
+@media (max-width: 600px) {
+  .dish-list {
+    padding: 1rem;
+  }
+
+  .dish-list li {
+    flex-wrap: wrap;
+  }
+
+  .dish-list .dish-name {
+    flex: 1 1 100%;
+  }
+
+  .dish-list .dish-price {
+    flex: 1;
+    white-space: nowrap;
+  }
+}
