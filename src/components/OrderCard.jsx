@@ -6,7 +6,7 @@ const statusLabels = {
   delivered: "Delivered",
 };
 
-// cartão de 1 pedido. O que vier dentro da tag (children) aparece no fundo
+// cartão de 1 pedido
 export default function OrderCard({ order, children }) {
   return (
     <li className="order-card">

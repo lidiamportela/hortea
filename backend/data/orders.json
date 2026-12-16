@@ -82,5 +82,17 @@
       }
     ],
     "status": "cooking"
+  },
+  {
+    "id": 4,
+    "customerName": "lidia",
+    "customerEmail": "lidia@mail.com",
+    "items": [
+      {
+        "name": "Coconut panna cotta with berries",
+        "quantity": 1
+      }
+    ],
+    "status": "pending"
   }
 ]
